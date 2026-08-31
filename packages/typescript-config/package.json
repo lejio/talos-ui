@@ -1,0 +1,6 @@
+{
+  "name": "@talos-ui/typescript-config",
+  "version": "0.0.0",
+  "private": true,
+  "files": ["*.json"]
+}
