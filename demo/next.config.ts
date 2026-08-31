@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@talos-ui/ui"],
-  output: "standalone",
+  ...(process.env.NODE_ENV === "production"
+    ? { output: "standalone" as const }
+    : {}),
 };
 
 export default nextConfig;

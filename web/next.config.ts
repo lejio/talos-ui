@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const isGitHubPages = Boolean(process.env.GITHUB_PAGES);
 
+const isProductionBuild = process.env.NODE_ENV === "production";
+
 const nextConfig: NextConfig = {
   transpilePackages: ["@talos-ui/ui"],
   ...(isGitHubPages
@@ -11,9 +13,9 @@ const nextConfig: NextConfig = {
         assetPrefix: "/talos-ui",
         images: { unoptimized: true },
       }
-    : {
-        output: "standalone" as const,
-      }),
+    : isProductionBuild
+      ? { output: "standalone" as const }
+      : {}),
 };
 
 export default nextConfig;

@@ -64,3 +64,26 @@ export {
 } from "./components/data-table";
 export { FormField, FormFieldInput } from "./components/form-field";
 export { SplitView } from "./components/split-view";
+export { TimeSeriesChart, type TimeSeriesChartProps } from "./components/time-series-chart";
+export { HeatmapChart, type HeatmapChartProps } from "./components/heatmap-chart";
+export { ChartFrame, storeChartInitialRanges, useChartHover, useChartInitialRanges } from "./components/chart-frame";
+export { ChartHoverCard } from "./components/chart-hover-card";
+export { ChartControls } from "./components/chart-controls";
+export {
+  getTimeSeriesHover,
+  getHeatmapHover,
+  formatHoverValue,
+  formatTimeSeriesX,
+  type ChartHover,
+  type TimeSeriesHover,
+  type HeatmapHover,
+  type SeriesHoverValue,
+} from "./lib/uplot/hover";
+export {
+  applyZoom,
+  captureScaleRanges,
+  getScaleRange,
+  resetScales,
+  zoomRange,
+  type ScaleRange,
+} from "./lib/uplot/zoom";

@@ -4,7 +4,7 @@ export type ComponentDoc = {
   description: string;
   props: string;
   variants?: string;
-  group: "shared" | "workbook";
+  group: "shared" | "workbook" | "graphs";
 };
 
 /** Shared set mirrors Minotaur UI; workbook group is Talos-specific. */
@@ -206,5 +206,25 @@ export const componentDocs: ComponentDoc[] = [
     description: "Flat industrial labeled input block.",
     props: "FormField label + children; FormFieldInput accepts native input props.",
     group: "workbook",
+  },
+  {
+    slug: "time-series-chart",
+    title: "Time Series Chart",
+    description: "Multi-series telemetry line chart powered by uPlot with cursor hover card and zoom controls.",
+    props:
+      "data (uPlot AlignedData), optional series labels/colors, height, className, showControls, showHoverCard, zoomScales, zoomInFactor, zoomOutFactor, onChartReady.",
+    variants:
+      "Hover card on by default (showHoverCard). Zoom toolbar + drag + keyboard shortcuts via showControls. Restrict axes with zoomScales, tune step size with zoomInFactor / zoomOutFactor.",
+    group: "graphs",
+  },
+  {
+    slug: "heatmap-chart",
+    title: "Heatmap Chart",
+    description: "Binned density heatmap with cursor hover card showing bucket X, Y, and count.",
+    props:
+      "points ({ x, y }[]), optional xBinSize, yBinSize, xScale (time or linear), height, className, title, showControls, showHoverCard, zoomScales, zoomInFactor, zoomOutFactor, onChartReady.",
+    variants:
+      "xScale: time (ms timestamps) or linear (e.g. track position). Same hover and zoom props as TimeSeriesChart. Drag selects an X+Y region on heatmaps.",
+    group: "graphs",
   },
 ];

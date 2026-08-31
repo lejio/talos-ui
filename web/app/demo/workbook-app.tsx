@@ -12,6 +12,7 @@ import {
   DataTableRow,
   FormField,
   FormFieldInput,
+  HeatmapChart,
   IconRail,
   IconRailItem,
   IconWell,
@@ -26,9 +27,15 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  TimeSeriesChart,
   TopBar,
   ValueCell,
 } from "@talos-ui/ui";
+import {
+  mockSectorHeatmapPoints,
+  mockTimeSeriesData,
+  mockTimeSeriesLabels,
+} from "../../lib/mock-chart-data";
 
 const channels = [
   { id: "ch_01", name: "engine_rpm", value: "9421.0" },
@@ -147,18 +154,18 @@ export function WorkbookApp() {
 
       <PaneGrid columns={2} rows={2} className="min-h-0 flex-1 border-b border-[var(--border)]">
         <Panel
-          title="Geo"
+          title="Geo · sector density"
           bodyClassName="p-0"
           className="border-0 border-r border-b border-[var(--border)]"
         >
-          <div className="flex h-full min-h-[12rem] items-center justify-center bg-[var(--muted)]/40 p-4">
-            <div className="text-center">
-              <p className="label-caps mb-2">Map stub</p>
-              <p className="font-[family-name:var(--font-mono)] text-xs text-[var(--muted-foreground)]">
-                29.185° N · 81.070° W
-              </p>
-              <p className="mt-3 text-sm font-semibold tabular-nums">186.4 kph</p>
-            </div>
+          <div className="flex h-full min-h-[12rem] flex-col p-3">
+            <HeatmapChart
+              points={mockSectorHeatmapPoints()}
+              xBinSize={5}
+              yBinSize={10}
+              xScale="linear"
+              height={180}
+            />
           </div>
         </Panel>
 
@@ -193,31 +200,11 @@ export function WorkbookApp() {
 
         <Panel title="Time series · last 30s" bodyClassName="p-0" className="border-0">
           <div className="flex h-full min-h-[10rem] flex-col p-3">
-            <div className="mb-2 flex gap-3 font-[family-name:var(--font-mono)] text-[0.65rem]">
-              <span className="text-[var(--warning)]">throttle_pct</span>
-              <span className="text-[var(--info)]">vehicle_speed_kph</span>
-              <span className="text-purple-600">gear</span>
-            </div>
-            <svg viewBox="0 0 400 120" className="h-full w-full flex-1" aria-hidden>
-              <polyline
-                fill="none"
-                stroke="var(--warning)"
-                strokeWidth="1.5"
-                points="0,80 40,40 80,50 120,30 160,55 200,25 240,45 280,20 320,50 360,35 400,60"
-              />
-              <polyline
-                fill="none"
-                stroke="var(--info)"
-                strokeWidth="1.5"
-                points="0,90 40,70 80,75 120,60 160,65 200,50 240,55 280,40 320,48 360,42 400,55"
-              />
-              <polyline
-                fill="none"
-                stroke="#7c3aed"
-                strokeWidth="1.5"
-                points="0,100 80,100 80,70 160,70 160,50 240,50 240,40 320,40 320,30 400,30"
-              />
-            </svg>
+            <TimeSeriesChart
+              data={mockTimeSeriesData()}
+              series={mockTimeSeriesLabels}
+              height={180}
+            />
           </div>
         </Panel>
       </PaneGrid>

@@ -1,47 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  AppShell,
-  Badge,
-  Button,
-  DataTable,
-  DataTableBody,
-  DataTableCell,
-  DataTableHead,
-  DataTableHeader,
-  DataTableRow,
-  FormField,
-  FormFieldInput,
-  IconRail,
-  IconRailItem,
-  Input,
-  PageHeader,
-  PaneGrid,
-  Panel,
-  Sidebar,
-  SidebarHeader,
-  SidebarItem,
-  SidebarNav,
-  SplitView,
-  StatusChip,
-  Textarea,
-  TopBar,
-  ValueCell,
-} from "@talos-ui/ui";
 import { componentDocs } from "../../../lib/component-docs";
-import {
-  AvatarExample,
-  CheckboxExample,
-  DialogExample,
-  DropdownMenuExample,
-  LabelExample,
-  ScrollAreaExample,
-  SelectExample,
-  SeparatorExample,
-  TabsExample,
-  TooltipExample,
-} from "../_examples/interactive-examples";
+import { ComponentExample } from "../_examples/component-example";
+import { GraphInteractionDocs } from "../_docs/graph-interaction-docs";
 
 const snippets: Record<string, string> = {
   button: `<Button>Save changes</Button>
@@ -138,6 +100,33 @@ const snippets: Record<string, string> = {
   "form-field": `<FormField label="Sample rate">
   <FormFieldInput defaultValue="1000 Hz" />
 </FormField>`,
+  "time-series-chart": `import { TimeSeriesChart } from "@talos-ui/ui";
+
+const data = [timestamps, throttle, speed, gear];
+const series = [
+  { label: "throttle_pct" },
+  { label: "vehicle_speed_kph" },
+  { label: "gear", stroke: "#7c3aed" },
+];
+
+<TimeSeriesChart
+  data={data}
+  series={series}
+  height={240}
+  showControls
+  showHoverCard
+/>`,
+  "heatmap-chart": `import { HeatmapChart } from "@talos-ui/ui";
+
+<HeatmapChart
+  points={samples}
+  xBinSize={5000}
+  yBinSize={5}
+  xScale="time"
+  height={240}
+  showControls
+  showHoverCard
+/>`,
 };
 
 export const dynamicParams = false;
@@ -162,219 +151,10 @@ export async function generateMetadata({
     : {};
 }
 
-function ComponentExample({ slug }: { slug: string }) {
-  switch (slug) {
-    case "button":
-      return (
-        <div className="flex flex-wrap gap-3">
-          <Button>Save changes</Button>
-          <Button variant="secondary">Duplicate</Button>
-          <Button variant="outline">Cancel</Button>
-          <Button variant="ghost">More</Button>
-          <Button variant="danger">Delete</Button>
-        </div>
-      );
-    case "input":
-      return <Input className="max-w-sm" type="email" placeholder="name@company.com" />;
-    case "textarea":
-      return <Textarea className="max-w-md" placeholder="Add a short run note…" />;
-    case "label":
-      return <LabelExample />;
-    case "checkbox":
-      return <CheckboxExample />;
-    case "select":
-      return <SelectExample />;
-    case "dialog":
-      return <DialogExample />;
-    case "dropdown-menu":
-      return <DropdownMenuExample />;
-    case "tooltip":
-      return <TooltipExample />;
-    case "tabs":
-      return <TabsExample />;
-    case "badge":
-      return (
-        <div className="flex flex-wrap gap-2">
-          <Badge>Active</Badge>
-          <Badge variant="secondary">In review</Badge>
-          <Badge variant="outline">Draft</Badge>
-        </div>
-      );
-    case "separator":
-      return <SeparatorExample />;
-    case "avatar":
-      return <AvatarExample />;
-    case "scroll-area":
-      return <ScrollAreaExample />;
-    case "app-shell":
-      return (
-        <AppShell
-          className="h-72 min-h-0 w-full overflow-hidden border border-[var(--border)]"
-          sidebar={
-            <Sidebar className="w-44">
-              <SidebarHeader>Talos</SidebarHeader>
-              <SidebarNav>
-                <SidebarItem active>Runs</SidebarItem>
-                <SidebarItem>Events</SidebarItem>
-              </SidebarNav>
-            </Sidebar>
-          }
-        >
-          <TopBar>
-            <span className="text-sm">Workspace / Core</span>
-            <Button size="sm">Share</Button>
-          </TopBar>
-          <div className="p-5 text-sm text-[var(--muted-foreground)]">
-            Shared shell layout — same composition pattern as Minotaur.
-          </div>
-        </AppShell>
-      );
-    case "sidebar":
-      return (
-        <Sidebar className="h-72 w-56 border border-[var(--border)]">
-          <SidebarHeader>Talos</SidebarHeader>
-          <SidebarNav>
-            <SidebarItem active>Runs</SidebarItem>
-            <SidebarItem>Events</SidebarItem>
-            <SidebarItem>Files</SidebarItem>
-          </SidebarNav>
-        </Sidebar>
-      );
-    case "top-bar":
-      return (
-        <TopBar className="w-full border border-[var(--border)]">
-          <span className="text-sm">Hot laps / Corvette</span>
-          <Button size="sm">Share</Button>
-        </TopBar>
-      );
-    case "page-header":
-      return (
-        <div className="w-full border border-[var(--border)] bg-[var(--surface)]">
-          <PageHeader
-            title="Runs"
-            description="Track campaigns and recent decisions."
-            actions={<Button>New run</Button>}
-          />
-        </div>
-      );
-    case "panel":
-      return (
-        <Panel title="Channel notes" className="w-full max-w-lg">
-          <p className="text-sm leading-6 text-[var(--muted-foreground)]">
-            Capture decisions, constraints, and next steps in one composed surface.
-          </p>
-        </Panel>
-      );
-    case "split-view":
-      return (
-        <SplitView
-          className="h-72 w-full border border-[var(--border)]"
-          primaryClassName="w-[38%]"
-          primary={
-            <Panel title="Runs">
-              Rolex 24
-              <br />
-              Qualifying
-              <br />
-              Endurance
-            </Panel>
-          }
-          secondary={
-            <Panel title="Rolex 24">
-              <p className="text-sm text-[var(--muted-foreground)]">
-                The selected run opens in the larger working pane.
-              </p>
-            </Panel>
-          }
-        />
-      );
-    case "icon-rail":
-      return (
-        <IconRail className="h-72 border border-[var(--border)]">
-          <IconRailItem active aria-label="Workbook">
-            ▦
-          </IconRailItem>
-          <IconRailItem aria-label="Devices">▣</IconRailItem>
-          <IconRailItem aria-label="Settings">⚙</IconRailItem>
-        </IconRail>
-      );
-    case "pane-grid":
-      return (
-        <PaneGrid
-          columns={2}
-          rows={2}
-          className="h-72 w-full border border-[var(--border)]"
-        >
-          <Panel title="Geo" className="border-0 border-r border-b border-[var(--border)]">
-            Map
-          </Panel>
-          <Panel title="Values" className="border-0 border-b border-[var(--border)]">
-            Metrics
-          </Panel>
-          <Panel title="Video" className="border-0 border-r border-[var(--border)]">
-            Feed
-          </Panel>
-          <Panel title="Plot" className="border-0">
-            Series
-          </Panel>
-        </PaneGrid>
-      );
-    case "value-cell":
-      return (
-        <div className="grid w-full max-w-md grid-cols-2 border border-[var(--border)]">
-          <ValueCell label="engine_rpm" value="9421" tint="success" />
-          <ValueCell label="speed_kph" value="186.4" tint="info" />
-        </div>
-      );
-    case "status-chip":
-      return (
-        <div className="flex flex-wrap gap-2">
-          <StatusChip tone="live" pulse>
-            Live
-          </StatusChip>
-          <StatusChip tone="success">Done</StatusChip>
-          <StatusChip tone="neutral">30s</StatusChip>
-          <StatusChip tone="warning">Backfill</StatusChip>
-          <StatusChip tone="beta">Beta</StatusChip>
-        </div>
-      );
-    case "data-table":
-      return (
-        <div className="w-full max-w-lg border border-[var(--border)] bg-[var(--surface)]">
-          <DataTable>
-            <DataTableHeader>
-              <DataTableRow>
-                <DataTableHead>Channel</DataTableHead>
-                <DataTableHead>Value</DataTableHead>
-              </DataTableRow>
-            </DataTableHeader>
-            <DataTableBody>
-              <DataTableRow>
-                <DataTableCell mono>engine_rpm</DataTableCell>
-                <DataTableCell mono>9421.0</DataTableCell>
-              </DataTableRow>
-              <DataTableRow>
-                <DataTableCell mono>throttle_pct</DataTableCell>
-                <DataTableCell mono>72.1</DataTableCell>
-              </DataTableRow>
-            </DataTableBody>
-          </DataTable>
-        </div>
-      );
-    case "form-field":
-      return (
-        <div className="w-full max-w-xs space-y-2">
-          <FormField label="Device name">
-            <FormFieldInput defaultValue="LabJack T7" />
-          </FormField>
-          <FormField label="Sample rate">
-            <FormFieldInput defaultValue="1000 Hz" />
-          </FormField>
-        </div>
-      );
-    default:
-      return null;
-  }
+function groupLabel(group: (typeof componentDocs)[number]["group"]) {
+  if (group === "workbook") return "Workbook";
+  if (group === "graphs") return "Graphs";
+  return "Shared";
 }
 
 export default async function ComponentPage({
@@ -400,7 +180,7 @@ export default async function ComponentPage({
 
       <header className="mt-10 max-w-2xl border-b border-[var(--border)] pb-10">
         <p className="label-caps mb-3">
-          {component.group === "workbook" ? "Workbook" : "Shared"} · Component
+          {groupLabel(component.group)} · Component
         </p>
         <h1 className="text-4xl font-semibold tracking-tight text-[var(--foreground)] sm:text-5xl">
           {component.title}
@@ -441,6 +221,8 @@ export default async function ComponentPage({
           <code>{snippets[slug]}</code>
         </pre>
       </section>
+
+      <GraphInteractionDocs slug={slug} />
     </main>
   );
 }
