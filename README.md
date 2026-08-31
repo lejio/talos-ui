@@ -50,3 +50,4 @@ import { AppShell, IconRail, Panel, PaneGrid, ValueCell, StatusChip } from "@tal
 ## License
 
 MIT for this repository’s code. Third-party fonts keep their own licenses.
+# talos-ui
