@@ -2,15 +2,19 @@ import Link from "next/link";
 import { Button, StatusChip, ValueCell } from "@talos-ui/ui";
 
 const components = [
+  "Button",
+  "Input",
+  "Dialog",
   "AppShell",
-  "IconRail",
+  "Sidebar",
   "Panel",
+  "SplitView",
+  "IconRail",
   "PaneGrid",
   "ValueCell",
   "StatusChip",
   "DataTable",
   "FormField",
-  "Button",
 ];
 
 export default function HomePage() {

@@ -33,7 +33,7 @@ export function Panel({
           ) : null}
         </div>
       ) : null}
-      <div className={cn("min-h-0 flex-1 overflow-auto p-0", bodyClassName)}>{children}</div>
+      <div className={cn("min-h-0 flex-1 overflow-auto p-4", bodyClassName)}>{children}</div>
     </section>
   );
 }

@@ -70,10 +70,9 @@ Industrial precision — mission-control workbook. Cool gray canvas, white panel
 
 ## v1 components
 
-**Shell:** `AppShell`, `IconRail`, `IconRailItem`, `Sidebar*`, `IconWell`, `TopBar`, `PageHeader`, `SplitView`  
-**Workbook:** `Panel`, `PaneGrid`, `ValueCell`, `StatusChip`, `DataTable*`  
-**Forms:** `FormField`, `FormFieldInput`, plus Radix-backed `Button`, `Input`, `Select`, etc.  
-**Overlays:** Dialog, Dropdown, Tooltip, Tabs, Badge, Avatar, ScrollArea, Separator
+**Shared (Minotaur parity):** `Button`, `Input`, `Textarea`, `Label`, `Checkbox`, `Select*`, `Dialog*`, `DropdownMenu*`, `Tooltip*`, `Tabs*`, `Badge`, `Separator`, `Avatar*`, `ScrollArea*`, `AppShell`, `Sidebar*`, `TopBar`, `PageHeader`, `Panel`, `SplitView`
+
+**Workbook (Talos):** `IconRail`, `IconRailItem`, `IconWell`, `PaneGrid`, `ValueCell`, `StatusChip`, `DataTable*`, `FormField`, `FormFieldInput`
 
 ## Consumer DX
 

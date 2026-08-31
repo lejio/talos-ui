@@ -26,6 +26,14 @@ pnpm build
 pnpm test
 ```
 
+## Components
+
+**Shared with Minotaur:** Button, Input, Textarea, Label, Checkbox, Select, Dialog, DropdownMenu, Tooltip, Tabs, Badge, Separator, Avatar, ScrollArea, AppShell, Sidebar, TopBar, PageHeader, Panel, SplitView
+
+**Talos workbook:** IconRail, PaneGrid, ValueCell, StatusChip, DataTable, FormField
+
+Browse `/components` for live examples of every primitive.
+
 ## Using in your app
 
 ```css

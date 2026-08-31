@@ -146,7 +146,11 @@ export function WorkbookApp() {
       </TopBar>
 
       <PaneGrid columns={2} rows={2} className="min-h-0 flex-1 border-b border-[var(--border)]">
-        <Panel title="Geo" className="border-0 border-r border-b border-[var(--border)]">
+        <Panel
+          title="Geo"
+          bodyClassName="p-0"
+          className="border-0 border-r border-b border-[var(--border)]"
+        >
           <div className="flex h-full min-h-[12rem] items-center justify-center bg-[var(--muted)]/40 p-4">
             <div className="text-center">
               <p className="label-caps mb-2">Map stub</p>
@@ -158,7 +162,11 @@ export function WorkbookApp() {
           </div>
         </Panel>
 
-        <Panel title="Value table" className="border-0 border-b border-[var(--border)]">
+        <Panel
+          title="Value table"
+          bodyClassName="p-0"
+          className="border-0 border-b border-[var(--border)]"
+        >
           <div className="grid grid-cols-3 gap-0 p-0">
             {metrics.map((m) => (
               <ValueCell
@@ -173,13 +181,17 @@ export function WorkbookApp() {
           </div>
         </Panel>
 
-        <Panel title="Video" className="border-0 border-r border-[var(--border)]">
+        <Panel
+          title="Video"
+          bodyClassName="p-0"
+          className="border-0 border-r border-[var(--border)]"
+        >
           <div className="flex h-full min-h-[10rem] items-center justify-center bg-[#1a1a1a] text-[var(--muted-foreground)]">
             <p className="label-caps text-white/50">Cockpit feed stub</p>
           </div>
         </Panel>
 
-        <Panel title="Time series · last 30s" className="border-0">
+        <Panel title="Time series · last 30s" bodyClassName="p-0" className="border-0">
           <div className="flex h-full min-h-[10rem] flex-col p-3">
             <div className="mb-2 flex gap-3 font-[family-name:var(--font-mono)] text-[0.65rem]">
               <span className="text-[var(--warning)]">throttle_pct</span>
